@@ -1,30 +1,36 @@
 class Solution {
 public:
     bool isPalindrome(string s) {
-        int tracker = 0;
-        int traverser = 0;
-        while (traverser != s.length()){
-            if ((s[traverser] >= 'A') && (s[traverser] <= 'Z')){
-                s[tracker] = s[traverser] + 32;
-                tracker++;
-            }else if((s[traverser] >= 'a') && (s[traverser] <= 'z')){
-                s[tracker] = s[traverser];
-                tracker++;
-            }else if((s[traverser] >= '0') && (s[traverser] <= '9')){
-                s[tracker] = s[traverser];
-                tracker++;
-            }
-            traverser++;
-        }
-        s.resize(tracker);
+        // one pass
         int low = 0;
-        int high = tracker - 1;
-        while(low <= high){
-            if (s[low] == s[high]){
-                low++;
+        int high = s.length() - 1;
+        while (low <= high) {
+            bool low_flag = false;
+            bool high_flag = false;
+
+            if (((s[low] >= 'A') && (s[low] <= 'Z')) ||
+                ((s[low] >= 'a') && (s[low] <= 'z')) ||
+                ((s[low] >= '0') && (s[low] <= '9'))) {
+                low_flag = true;
+            }
+
+            if (((s[high] >= 'A') && (s[high] <= 'Z')) ||
+                ((s[high] >= 'a') && (s[high] <= 'z')) ||
+                ((s[high] >= '0') && (s[high] <= '9'))) {
+                high_flag = true;
+            }
+
+            if (low_flag && high_flag) {
+                if (tolower(static_cast<unsigned char>(s[low])) !=
+                    tolower(static_cast<unsigned char>(s[high]))) {
+                    return false;
+                }
                 high--;
-            }else{
-                return false;
+                low++;
+            } else if (!low_flag) {
+                low++;
+            } else if (!high_flag) {
+                high--;
             }
         }
         return true;
